@@ -1,0 +1,21 @@
+services:
+  mysql:
+    image: mysql:8.4
+    container_name: salemorfi-mysql
+
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      MYSQL_DATABASE: salemorfi
+      MYSQL_USER: salemorfi
+      MYSQL_PASSWORD: ${DB_PASSWORD}
+
+    ports:
+      - "3306:3306"
+
+    volumes:
+      - salemorfi_data:/var/lib/mysql
+
+    restart: unless-stopped
+
+volumes:
+  salemorfi_data:
