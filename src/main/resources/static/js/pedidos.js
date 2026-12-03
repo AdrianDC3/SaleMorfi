@@ -37,6 +37,7 @@ document.addEventListener("DOMContentLoaded", () => {
         const historial = $("historialPedidos");
         historial.replaceChildren();
 
+        // Selecciona los pedidos correspondientes a la página actual
         const inicio = pagina * porPagina;
         const actuales = pedidos.slice(inicio, inicio + porPagina);
 
@@ -48,6 +49,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 `${item.producto} x${item.cantidad} - $${item.precio}`
             ).join("\n");
 
+            // Crea cada pedido con sus productos desplegables
             bloque.innerHTML = `
                 <button class="btn text-light w-100 text-start"
                         data-bs-toggle="collapse"
@@ -96,6 +98,8 @@ document.addEventListener("DOMContentLoaded", () => {
             if (!respuesta.ok) throw new Error();
 
             pedidos = await respuesta.json();
+
+            // Ordena los pedidos del más reciente al más antiguo
             pedidos.sort((a, b) => b.id - a.id);
             pagina = 0;
 
@@ -113,4 +117,3 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     });
 });
-

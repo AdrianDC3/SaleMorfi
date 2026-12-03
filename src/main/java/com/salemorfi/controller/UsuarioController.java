@@ -23,6 +23,7 @@ public class UsuarioController {
     @PostMapping("/registro")
     public ResponseEntity<String> registrar(@RequestBody Usuario usuario) {
 
+        // Valida los datos ingresados por el cliente
         if (usuario.getNombre() == null || usuario.getNombre().isBlank())
             return ResponseEntity.badRequest().body("Nombre inválido");
 
@@ -42,6 +43,7 @@ public class UsuarioController {
         if (repository.findByEmail(email).isPresent())
             return ResponseEntity.badRequest().body("El correo ya está registrado");
 
+        // Cifra la contraseña antes de guardar el usuario en MySQL
         usuario.setId(null);
         usuario.setEmail(email);
         usuario.setPassword(encoder.encode(password));
@@ -58,11 +60,13 @@ public class UsuarioController {
         if (datos.getEmail() == null || datos.getPassword() == null)
             return ResponseEntity.status(401).body("Correo o contraseña incorrectos");
 
+        // Comprueba que el usuario exista y que su contraseña coincida
         var usuario = repository.findByEmail(datos.getEmail().trim().toLowerCase());
 
         if (usuario.isEmpty() || !encoder.matches(datos.getPassword(), usuario.get().getPassword()))
             return ResponseEntity.status(401).body("Correo o contraseña incorrectos");
 
+        // Invalida la sesión anterior y crea una nueva para el cliente
         HttpSession anterior = request.getSession(false);
         if (anterior != null) anterior.invalidate();
 
@@ -93,5 +97,3 @@ public class UsuarioController {
         return ResponseEntity.ok("Sesión cerrada");
     }
 }
-
-

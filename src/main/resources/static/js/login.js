@@ -1,4 +1,6 @@
 document.addEventListener("DOMContentLoaded", () => {
+
+    // Crea la ventana modal para iniciar sesión o registrarse
     document.body.insertAdjacentHTML("beforeend", `
         <div class="modal fade" id="modalAcceso" tabindex="-1">
             <div class="modal-dialog modal-dialog-centered">
@@ -24,6 +26,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const modal = new bootstrap.Modal($("modalAcceso"));
     let registro = false;
 
+    // Alterna entre el formulario de login y el de registro
     function cambiarModo() {
         registro = !registro;
         $("nombreAcceso").classList.toggle("d-none", !registro);
@@ -34,6 +37,7 @@ document.addEventListener("DOMContentLoaded", () => {
         $("mensajeAcceso").textContent = "";
     }
 
+    // Abre el login sin abandonar la página actual
     window.abrirLogin = () => {
         if (registro) cambiarModo();
         modal.show();
@@ -44,7 +48,7 @@ document.addEventListener("DOMContentLoaded", () => {
         cambiarModo();
     };
 
-    document.querySelectorAll('a[href="login.html"]').forEach(a => {
+    document.querySelectorAll(".abrirLogin").forEach(a => {
         a.onclick = e => { e.preventDefault(); abrirLogin(); };
     });
 
@@ -52,7 +56,7 @@ document.addEventListener("DOMContentLoaded", () => {
     fetch("/api/usuarios/sesion").then(respuesta => {
         if (!respuesta.ok) return;
 
-        document.querySelectorAll('a[href="login.html"]').forEach(a => {
+        document.querySelectorAll(".abrirLogin").forEach(a => {
             a.outerHTML = `
                 <div class="dropdown">
                     <button class="btn btn-outline-warning dropdown-toggle"
@@ -64,6 +68,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 </div>`;
         });
 
+        // Cierra la sesión del cliente desde el menú
         document.querySelectorAll(".cerrarSesion").forEach(boton => {
             boton.onclick = async () => {
                 const respuesta = await fetch("/api/usuarios/logout", { method: "POST" });
@@ -72,6 +77,7 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }).catch(() => {});
 
+    // Envía los datos de registro o inicio de sesión al backend
     $("formAcceso").onsubmit = async e => {
         e.preventDefault();
         const datos = {
@@ -111,6 +117,7 @@ document.addEventListener("DOMContentLoaded", () => {
     $("confirmarPedido")?.addEventListener("click", async () => {
         if (carrito.length === 0) return alert("El carrito está vacío");
 
+        // Envía solamente el ID y la cantidad de cada producto
         const items = carrito.map(p => ({ id: p.id, cantidad: p.cantidad }));
 
         try {
@@ -125,6 +132,7 @@ document.addEventListener("DOMContentLoaded", () => {
             const mensaje = await respuesta.text();
             alert(mensaje);
 
+            // Vacía el carrito si la compra fue confirmada
             if (respuesta.ok) {
                 carrito = [];
                 actualizarCarrito();
@@ -135,4 +143,3 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     });
 });
-

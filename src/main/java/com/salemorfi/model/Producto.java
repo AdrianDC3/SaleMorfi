@@ -16,7 +16,6 @@ public class Producto {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    // Datos del producto
     private String nombre;
     private String descripcion;
     private BigDecimal precio;
@@ -34,8 +33,6 @@ public class Producto {
         this.stock = stock;
         this.categoria = categoria;
     }
-
-    // Getters y setters
 
     public Long getId() {
         return id;

@@ -35,6 +35,7 @@ public class PedidoController {
     public ResponseEntity<String> confirmar(@RequestBody List<Item> carrito,
                                             HttpServletRequest request) {
 
+        // Verifica que el cliente haya iniciado sesión
         HttpSession sesion = request.getSession(false);
         if (sesion == null || sesion.getAttribute("usuarioId") == null)
             return ResponseEntity.status(401).body("Debés iniciar sesión");
@@ -57,11 +58,13 @@ public class PedidoController {
                     compra.containsKey(producto))
                 return ResponseEntity.badRequest().body("Producto sin stock o inválido");
 
+            // Calcula el total utilizando los precios de MySQL
             compra.put(producto, item.cantidad());
             total = total.add(producto.getPrecio().multiply(
                     BigDecimal.valueOf(item.cantidad())));
         }
 
+        // Crea y guarda el pedido general
         Pedido pedido = new Pedido();
         pedido.setUsuarioId((Long) sesion.getAttribute("usuarioId"));
         pedido.setTotal(total);
@@ -96,6 +99,7 @@ public class PedidoController {
 
         Long usuarioId = (Long) sesion.getAttribute("usuarioId");
 
+        // Obtiene los pedidos y sus productos para mostrar el historial
         var historial = pedidos.findByUsuarioId(usuarioId).stream().map(pedido -> {
             var productosComprados = detalles.findByPedidoId(pedido.getId()).stream()
                     .map(d -> Map.of(

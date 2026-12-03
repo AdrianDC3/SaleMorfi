@@ -3,6 +3,8 @@ package com.salemorfi.model;
 import jakarta.persistence.*;
 import java.math.BigDecimal;
 
+// Representa cada producto incluido en una compra
+
 @Entity
 public class DetallePedido {
 
@@ -10,8 +12,12 @@ public class DetallePedido {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    // Varios detalles pueden pertenecer al mismo pedido
+
     @ManyToOne
     private Pedido pedido;
+
+    // Un producto puede aparecer en distintos pedidos
 
     @ManyToOne
     private Producto producto;

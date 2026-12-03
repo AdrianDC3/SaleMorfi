@@ -4,6 +4,8 @@ import jakarta.persistence.*;
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
+// Representa una compra realizada por un cliente
+
 @Entity
 public class Pedido {
 

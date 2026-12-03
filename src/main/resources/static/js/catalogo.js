@@ -63,6 +63,8 @@ if (lista && categoria) {
     cargarProductos();
 }
 
+// Busca el producto seleccionado y lo agrega al carrito
+
 function agregarProducto(id) {
     const producto = productos.find(p => p.id === id);
     agregarAlCarrito(producto);

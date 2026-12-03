@@ -1,6 +1,7 @@
-// Productos agregados al carrito
+// Recupera los productos guardados en el navegador
 let carrito = JSON.parse(localStorage.getItem("carrito")) || [];
 
+// Agrega productos al carrito respetando el stock disponible
 function agregarAlCarrito(producto) {
     const existente = carrito.find(p => p.id === producto.id);
 
@@ -15,14 +16,17 @@ function agregarAlCarrito(producto) {
     actualizarCarrito();
 }
 
+// Elimina un producto del carrito
 function eliminarDelCarrito(id) {
     carrito = carrito.filter(p => p.id !== id);
     actualizarCarrito();
 }
 
+// Guarda el carrito y actualiza su contenido en pantalla
 function actualizarCarrito() {
     localStorage.setItem("carrito", JSON.stringify(carrito));
 
+    // Calcula la cantidad de productos y el precio total
     const cantidad = carrito.reduce((total, p) => total + p.cantidad, 0);
     const total = carrito.reduce((suma, p) => suma + p.precio * p.cantidad, 0);
 
